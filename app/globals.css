@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Aswar Al-Ameed — design tokens
+  Palette anchored on the real logo: deep navy (#0a1c2e) + brass/gold (#B58B45).
+  One accent only (gold). Navy is the institutional base. One radius scale.
+*/
+@theme {
+  /* Brand navy — from the logo's deepest fill, scaled into a usable ramp */
+  --color-navy-50: #eef2f6;
+  --color-navy-100: #d6e0ea;
+  --color-navy-200: #aac0d4;
+  --color-navy-300: #6f93b3;
+  --color-navy-400: #3f6791;
+  --color-navy-500: #1d4c79;
+  --color-navy-600: #0d3b66; /* spec primary — links / mid accents */
+  --color-navy-700: #102b44;
+  --color-navy-800: #0c2236;
+  --color-navy-900: #0a1c2e; /* logo deep navy — headings, footer */
+  --color-navy-950: #07141f;
+
+  /* Brass / gold — the single accent */
+  --color-gold-50: #faf6ee;
+  --color-gold-100: #f1e6cf;
+  --color-gold-200: #e2cda0;
+  --color-gold-300: #d0b074;
+  --color-gold-400: #c19a52;
+  --color-gold-500: #b58b45; /* spec secondary — primary accent */
+  --color-gold-600: #9a6f28; /* darker gold — passes AA on white for text */
+  --color-gold-700: #7c581f;
+
+  /* Warm neutral stone — from the logo, for muted text on dark */
+  --color-stone-300: #cbbfa9;
+  --color-stone-400: #b3a38b;
+
+  /* Surfaces */
+  --color-paper: #ffffff;
+  --color-surface: #f4f6f8; /* navy-tinted alternate sections — reads "bank" */
+  --color-line: #e4e9ee;
+
+  --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0.625rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* sticky header offset for anchor jumps */
+    -webkit-text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-navy-900);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Tabular figures for the company-data table */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Consistent, visible focus ring across the whole site */
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-200);
+    color: var(--color-navy-900);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Subtle reveal-on-scroll, gated by motion preference */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The "wall / battlements" motif derived from the logo crown, used very sparingly */
+.wall-rule {
+  height: 10px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-gold-500) 0,
+    var(--color-gold-500) 14px,
+    transparent 14px,
+    transparent 24px
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  opacity: 0.9;
 }
